@@ -33,7 +33,10 @@ COPY . .
 RUN JEKYLL_ENV=production npm run build
 
 # ---------- Stage 2: serve the built site ----------
-FROM nginx:1.27-alpine AS serve
+FROM nginx:1.30-alpine AS serve
+
+# Apply Alpine security fixes released after the base image was published.
+RUN apk upgrade --no-cache
 
 # Serve the generated static site.
 COPY --from=build /app/_site /usr/share/nginx/html
